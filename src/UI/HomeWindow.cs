@@ -7,22 +7,22 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
-using PadLounge.Control;
-using PadLounge.Core;
-using PadLounge.Input;
-using PadLounge.Library;
+using Futon.Control;
+using Futon.Core;
+using Futon.Input;
+using Futon.Library;
 using Key = System.Windows.Input.Key;
 using Cursors = System.Windows.Input.Cursors;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>A full page or a panel inside the main window.</summary>
     internal abstract class Screen : Grid
     {
-        protected readonly LoungeApp App;
+        protected readonly FutonApp App;
         protected HomeWindow Shell => App.Home;
-        protected Screen(LoungeApp app) { App = app; Background = Theme.Clear; }
+        protected Screen(FutonApp app) { App = app; Background = Theme.Clear; }
 
         public virtual (PadButton, string)[] Hints => new[] { (PadButton.A, "Select"), (PadButton.B, "Back") };
         /// <summary>Returns false if the button means nothing here, so the window can use it.</summary>
@@ -160,10 +160,10 @@ namespace PadLounge.UI
         }
     }
 
-    /// <summary>The full-screen window that holds every PadLounge page.</summary>
+    /// <summary>The full-screen window that holds every Futon page.</summary>
     internal sealed class HomeWindow : Window
     {
-        readonly LoungeApp _app;
+        readonly FutonApp _app;
         readonly Grid _pages = new(), _modalLayer = new();
         readonly Border _dim = new() { Background = Theme.Solid(0x05070B, 0.66), Opacity = 0, IsHitTestVisible = false };
         readonly List<Screen> _history = new();
@@ -183,10 +183,10 @@ namespace PadLounge.UI
         public Screen Modal => _modals.Count > 0 ? _modals[_modals.Count - 1] : null;
         public Screen Front => Modal ?? Page;
 
-        public HomeWindow(LoungeApp app)
+        public HomeWindow(FutonApp app)
         {
             _app = app;
-            Title = "PadLounge";
+            Title = "Futon";
             ShowActivated = ShowInTaskbar = !TestGuard.OffScreen;
             WindowStyle = WindowStyle.None;
             ResizeMode = ResizeMode.NoResize;
@@ -372,7 +372,7 @@ namespace PadLounge.UI
         void Intro()
         {
             if (Theme.ReduceMotion) return;
-            var name = Ui.Text("PadLounge", 76, null, true, true).At(h: HorizontalAlignment.Center, v: VerticalAlignment.Center);
+            var name = Ui.Text("Futon", 76, null, true, true).At(h: HorizontalAlignment.Center, v: VerticalAlignment.Center);
             var curtain = new Grid { Background = Theme.Solid(0x05070B), IsHitTestVisible = false };
             curtain.Children.Add(name);
             ((Panel)Stage.Child).Children.Add(curtain);
@@ -430,12 +430,12 @@ namespace PadLounge.UI
     /// <summary>The small line in the corner: controller, network, battery and clock.</summary>
     internal sealed class StatusLine : StackPanel
     {
-        readonly LoungeApp _app;
+        readonly FutonApp _app;
         readonly double _size;
         static volatile string _network = "";
         static bool _watching;
 
-        public StatusLine(LoungeApp app, double size)
+        public StatusLine(FutonApp app, double size)
         {
             _app = app;
             _size = size;

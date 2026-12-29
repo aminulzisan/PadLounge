@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using PadLounge.Core;
+using Futon.Core;
 
-namespace PadLounge.Library
+namespace Futon.Library
 {
     /// <summary>
-    /// What the store already saved on this PC about a game. PadLounge shows a card only for the parts that are filled in,
+    /// What the store already saved on this PC about a game. Futon shows a card only for the parts that are filled in,
     /// so nothing here is ever guessed.
     /// </summary>
     internal sealed class ItemFacts

@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>Colours, type and motion. Sizes are for a stage 1080 units tall, which is then scaled to the real screen.</summary>
     internal static class Theme

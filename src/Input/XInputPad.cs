@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
-using PadLounge.Core;
+using Futon.Core;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     /// <summary>Xbox controllers and every pad that presents itself as one.</summary>
     internal sealed class XInputPad : IPad

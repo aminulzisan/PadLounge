@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     [Flags]
     internal enum PadButton : uint
@@ -134,7 +134,7 @@ namespace PadLounge.Input
             PadAction.VolumeDown => "Volume down",
             PadAction.PrecisionCursor => "Slow cursor (hold)",
             PadAction.WindowControl => "Move windows (hold)",
-            PadAction.OpenHome => "Open PadLounge",
+            PadAction.OpenHome => "Open Futon",
             _ => a.ToString(),
         };
     }

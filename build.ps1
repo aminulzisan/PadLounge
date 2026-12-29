@@ -1,8 +1,8 @@
 <#
-    Builds PadLounge.exe and its tests. Nothing is downloaded: it uses the C# compiler from Visual Studio
+    Builds Futon.exe and its tests. Nothing is downloaded: it uses the C# compiler from Visual Studio
     or the free Visual Studio Build Tools, and the .NET Framework 4.8 that is part of Windows.
 
-    .\build.ps1          build dist\PadLounge.exe
+    .\build.ps1          build dist\Futon.exe
     .\build.ps1 -Test    build, then run the tests
 #>
 param([switch]$Test, [switch]$TestsOnly)
@@ -19,17 +19,17 @@ $fw = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 $refs = @('mscorlib', 'System', 'System.Core', 'System.Drawing', 'System.Management', 'System.Web.Extensions', 'System.Windows.Forms',
     'System.Xaml', 'System.Xml', 'System.Xml.Linq', 'Microsoft.CSharp', 'WPF\PresentationCore', 'WPF\PresentationFramework',
     'WPF\UIAutomationClient', 'WPF\UIAutomationTypes', 'WPF\WindowsBase') | ForEach-Object { "/r:$fw\$_.dll" }
-$common = @('/nologo', '/nostdlib+', '/langversion:latest', '/platform:x64', '/optimize+', '/debug:portable', '/deterministic+', "/pathmap:$root=PadLounge",
+$common = @('/nologo', '/nostdlib+', '/langversion:latest', '/platform:x64', '/optimize+', '/debug:portable', '/deterministic+', "/pathmap:$root=Futon",
     '/warn:4', '/nowarn:0649,0169,0414', '/utf8output', "/win32manifest:$root\src\app.manifest", "/recurse:$root\src\*.cs") + $refs
 
 New-Item -ItemType Directory -Force "$root\build", "$root\dist" | Out-Null
-$icon = "$root\assets\padlounge.ico"
-$app = @('/target:winexe', "/out:$root\dist\PadLounge.exe", "/pdb:$root\build\PadLounge.pdb", '/main:PadLounge.Program')
-if (Test-Path $icon) { $app += "/win32icon:$icon"; $app += "/resource:$icon,padlounge.ico" }
-$tests = @('/target:exe', "/out:$root\build\PadLounge.Tests.exe", '/main:PadLounge.Tests.TestProgram', "/recurse:$root\tests\*.cs")
+$icon = "$root\assets\futon.ico"
+$app = @('/target:winexe', "/out:$root\dist\Futon.exe", "/pdb:$root\build\Futon.pdb", '/main:Futon.Program')
+if (Test-Path $icon) { $app += "/win32icon:$icon"; $app += "/resource:$icon,futon.ico" }
+$tests = @('/target:exe', "/out:$root\build\Futon.Tests.exe", '/main:Futon.Tests.TestProgram', "/recurse:$root\tests\*.cs")
 
 $jobs = @()
-if (-not $TestsOnly) { $jobs += , @('PadLounge.exe', $app) }
+if (-not $TestsOnly) { $jobs += , @('Futon.exe', $app) }
 $jobs += , @('Tests', $tests)
 $running = foreach ($job in $jobs) {
     $rsp = "$root\build\$($job[0]).rsp"
@@ -45,4 +45,4 @@ foreach ($r in $running) {
     if ($r.Process.ExitCode -ne 0) { $failed = $true; Write-Host "$($r.Name): build failed" } else { Write-Host "$($r.Name): built" }
 }
 if ($failed) { exit 1 }
-if ($Test) { & "$root\build\PadLounge.Tests.exe"; exit $LASTEXITCODE }
+if ($Test) { & "$root\build\Futon.Tests.exe"; exit $LASTEXITCODE }

@@ -1,12 +1,12 @@
 using System;
 using System.Linq;
 using System.Runtime.InteropServices;
-using PadLounge.Input;
+using Futon.Input;
 
-namespace PadLounge.Tests
+namespace Futon.Tests
 {
     /// <summary>
-    /// "PadLounge.Tests.exe pads" lists the game controllers Windows knows and how PadLounge would read each one.
+    /// "Futon.Tests.exe pads" lists the game controllers Windows knows and how Futon would read each one.
     /// It only asks for descriptions, so it can run next to anything that is using the controllers.
     /// </summary>
     internal static class PadReport

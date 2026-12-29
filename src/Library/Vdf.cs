@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace PadLounge.Library
+namespace Futon.Library
 {
     /// <summary>Reads Valve's text KeyValues format, used by Steam manifests and settings.</summary>
     internal sealed class Vdf

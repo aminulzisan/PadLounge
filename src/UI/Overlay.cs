@@ -4,13 +4,13 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
-using PadLounge.Control;
-using PadLounge.Input;
+using Futon.Control;
+using Futon.Input;
 using Key = System.Windows.Input.Key;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
-    /// <summary>What a real keyboard's keys mean in PadLounge's own screens.</summary>
+    /// <summary>What a real keyboard's keys mean in Futon's own screens.</summary>
     internal static class KeyMap
     {
         public static PadButton ToPad(Key key) => key switch
@@ -25,17 +25,17 @@ namespace PadLounge.UI
     /// <summary>A borderless window above everything else, laid out on the same 1080-unit scale as the main window.</summary>
     internal abstract class Overlay : Window
     {
-        protected readonly LoungeApp App;
+        protected readonly FutonApp App;
         protected readonly Grid Root = new();
         readonly ScaleTransform _scale = new();
         readonly long _style;
         public IntPtr Handle { get; private set; }
         public bool IsOpen { get; protected set; }
 
-        protected Overlay(LoungeApp app, bool transparent, bool takesFocus, bool clickThrough = false)
+        protected Overlay(FutonApp app, bool transparent, bool takesFocus, bool clickThrough = false)
         {
             App = app;
-            Title = "PadLounge";
+            Title = "Futon";
             WindowStyle = WindowStyle.None;
             ResizeMode = ResizeMode.NoResize;
             AllowsTransparency = transparent;
@@ -81,10 +81,10 @@ namespace PadLounge.UI
     /// <summary>An overlay that takes the controller and keyboard while it is open, and gives focus back afterwards.</summary>
     internal abstract class ActiveOverlay : Overlay
     {
-        /// <summary>The window that had focus before PadLounge's overlays opened.</summary>
+        /// <summary>The window that had focus before Futon's overlays opened.</summary>
         protected IntPtr ReturnTo;
 
-        protected ActiveOverlay(LoungeApp app, bool transparent) : base(app, transparent, true)
+        protected ActiveOverlay(FutonApp app, bool transparent) : base(app, transparent, true)
         {
             Deactivated += (_, _) => { if (IsOpen) Dismiss(false); };
             PreviewKeyDown += (_, e) =>
@@ -138,7 +138,7 @@ namespace PadLounge.UI
         readonly Border _card;
         readonly DispatcherTimer _timer = new();
 
-        public Toast(LoungeApp app) : base(app, true, false, true)
+        public Toast(FutonApp app) : base(app, true, false, true)
         {
             _text.TextWrapping = TextWrapping.Wrap;
             _text.MaxWidth = 560;
@@ -176,7 +176,7 @@ namespace PadLounge.UI
         readonly HintBar _hints = new(_ => { }, 34);
         readonly Border _card;
 
-        public WindowHud(LoungeApp app) : base(app, true, false, true)
+        public WindowHud(FutonApp app) : base(app, true, false, true)
         {
             _card = new Border
             {
@@ -214,7 +214,7 @@ namespace PadLounge.UI
         readonly HintBar _hints;
         KeyboardPanel _panel;
 
-        public KeyboardWindow(LoungeApp app) : base(app, false, false)
+        public KeyboardWindow(FutonApp app) : base(app, false, false)
         {
             _hints = new HintBar(b => OnPad(b, false), 28);
             Root.Children.Add(_hints.At(0, 0, Pad - 12, 14, HorizontalAlignment.Right, VerticalAlignment.Bottom));

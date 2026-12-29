@@ -10,9 +10,9 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using PadLounge.Core;
+using Futon.Core;
 
-namespace PadLounge.Library
+namespace Futon.Library
 {
     internal sealed class Art
     {

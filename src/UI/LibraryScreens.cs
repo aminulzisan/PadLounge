@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using PadLounge.Input;
-using PadLounge.Library;
+using Futon.Input;
+using Futon.Library;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>Everything installed, as a grid you can sort and page through.</summary>
     internal sealed class LibraryScreen : Screen
@@ -22,7 +22,7 @@ namespace PadLounge.UI
         int _tab;
         bool _seen;
 
-        public LibraryScreen(LoungeApp app, ItemKind kind, bool hidden = false) : base(app)
+        public LibraryScreen(FutonApp app, ItemKind kind, bool hidden = false) : base(app)
         {
             _tab = hidden ? 2 : (int)kind;
             _tabs = new TabLine(Tabs, SetTab);
@@ -132,7 +132,7 @@ namespace PadLounge.UI
         int _at;
         bool _onResults;
 
-        public SearchScreen(LoungeApp app) : base(app)
+        public SearchScreen(FutonApp app) : base(app)
         {
             var line = Ui.Stack(Orientation.Horizontal, Ui.Glyph(Icon.Search, 24, Theme.Dim).At(0, 2, 18, 0, v: VerticalAlignment.Center), _query.At(v: VerticalAlignment.Center), _caret.At(3, 2, 0, 0, v: VerticalAlignment.Center));
             _field = new Border { Width = KeyboardPanel.PanelWidth * Scale, Height = 66, CornerRadius = new CornerRadius(33), Background = Theme.Glass, Padding = new Thickness(26, 0, 26, 3), Child = line, ClipToBounds = true };

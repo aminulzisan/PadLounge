@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using PadLounge.Input;
+using Futon.Input;
 
-namespace PadLounge.Core
+namespace Futon.Core
 {
     /// <summary>User preferences. Plain public properties so they serialise directly to settings.json.</summary>
     internal sealed class Settings

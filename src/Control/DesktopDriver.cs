@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using PadLounge.Core;
-using PadLounge.Input;
-using static PadLounge.Control.Native;
+using Futon.Core;
+using Futon.Input;
+using static Futon.Control.Native;
 
-namespace PadLounge.Control
+namespace Futon.Control
 {
     /// <summary>
     /// Desktop mode: the left stick is the mouse, the right stick scrolls, buttons run their mapped action,
@@ -64,7 +64,7 @@ namespace PadLounge.Control
             MoveCursor(x, y, frame.Dt);
         }
 
-        /// <summary>Lets go of everything held. Called whenever control passes to a game or to PadLounge's own screens.</summary>
+        /// <summary>Lets go of everything held. Called whenever control passes to a game or to Futon's own screens.</summary>
         public void ReleaseAll()
         {
             foreach (var key in new List<MouseKey>(_mouseDown)) SetMouse(key, false);

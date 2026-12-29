@@ -8,12 +8,12 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
-using PadLounge.Control;
-using PadLounge.Input;
-using PadLounge.Library;
+using Futon.Control;
+using Futon.Input;
+using Futon.Library;
 using Path = System.IO.Path;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>Groups on the left, the chosen group's settings on the right. Changes apply at once.</summary>
     internal sealed class SettingsScreen : Screen
@@ -23,7 +23,7 @@ namespace PadLounge.UI
         bool _inList, _seen;
         int _group;
 
-        public SettingsScreen(LoungeApp app) : base(app)
+        public SettingsScreen(FutonApp app) : base(app)
         {
             _all = new (string, string, Func<IEnumerable<Row>>)[]
             {
@@ -94,7 +94,7 @@ namespace PadLounge.UI
 
         // ---- Groups ----------------------------------------------------------------------------------------------
 
-        PadLounge.Core.Settings S => App.Settings;
+        Futon.Core.Settings S => App.Settings;
 
         Action<T> Set<T>(Action<T> change) => v => { change(v); App.SettingsChanged(); };
 
@@ -108,10 +108,10 @@ namespace PadLounge.UI
             yield return Row.Switch(Icon.Motion, "Reduce motion", "Pages appear without sliding or zooming", () => S.ReduceMotion, Set<bool>(v => S.ReduceMotion = v));
             var displays = WindowManager.Displays();
             if (displays.Count > 1)
-                yield return Row.Choice(Icon.Desktop, "Show PadLounge on", null, Enumerable.Range(0, displays.Count).Select(i => i.ToString()).ToList(), () => Math.Min(S.Display, displays.Count - 1).ToString(),
+                yield return Row.Choice(Icon.Desktop, "Show Futon on", null, Enumerable.Range(0, displays.Count).Select(i => i.ToString()).ToList(), () => Math.Min(S.Display, displays.Count - 1).ToString(),
                     Set<string>(v => { S.Display = int.Parse(v); App.Home.Place(); }), v => { var i = int.Parse(v); return (i == 0 ? "Main display" : "Display " + (i + 1)) + $"  {displays[i].Monitor.Width} × {displays[i].Monitor.Height}"; });
 
-            yield return Row.Section("When PadLounge opens");
+            yield return Row.Section("When Futon opens");
             yield return Row.Switch(Icon.Power, "Start with Windows", "Go straight from sign-in to your games", () => SystemActions.StartsWithWindows, v => SystemActions.StartsWithWindows = v);
             yield return Row.Switch(Icon.Game, "Open when a controller connects", null, () => S.OpenOnConnect, Set<bool>(v => S.OpenOnConnect = v));
             yield return Row.Switch(Icon.Home, "Come back after a game closes", null, () => S.ReturnAfterGame, Set<bool>(v => S.ReturnAfterGame = v));
@@ -174,7 +174,7 @@ namespace PadLounge.UI
         IEnumerable<Row> LibraryRows()
         {
             yield return new Row { Icon = Icon.Refresh, Title = "Look for games and apps again", Value = () => App.Library.Scanning ? "Looking…" : "", Invoke = App.Library.Rescan };
-            yield return new Row { Icon = Icon.Add, Title = "Add a game", Detail = "Choose a program file that PadLounge did not find", Invoke = () => Shell.OpenModal(ProgramPicker.Create(App, ItemKind.Game)) };
+            yield return new Row { Icon = Icon.Add, Title = "Add a game", Detail = "Choose a program file that Futon did not find", Invoke = () => Shell.OpenModal(ProgramPicker.Create(App, ItemKind.Game)) };
             yield return new Row { Icon = Icon.Add, Title = "Add an app", Invoke = () => Shell.OpenModal(ProgramPicker.Create(App, ItemKind.App)) };
             yield return new Row { Icon = Icon.Hide, Title = "Hidden games and apps", Value = () => App.Library.Hidden().Count.ToString(), Invoke = () => Shell.Open(new LibraryScreen(App, ItemKind.Game, true)) };
         }
@@ -202,15 +202,15 @@ namespace PadLounge.UI
         IEnumerable<Row> Help()
         {
             yield return new Row { Icon = Icon.Help, Title = "Controls", Detail = "Mouse, windows and typing", Invoke = () => Shell.OpenModal(new ControlsGuide(App, false)) };
-            yield return new Row { Icon = Icon.Folder, Title = "Open PadLounge's data folder", Detail = App.Options.DataDir, Invoke = () => SystemActions.Run("explorer.exe", "\"" + App.Options.DataDir + "\"") };
-            yield return new Row { Icon = Icon.Info, Title = "Version", Detail = "Free and open source under the GNU GPL 3.0. github.com/aminulzisan/PadLounge", Value = () => typeof(LoungeApp).Assembly.GetName().Version.ToString(2) };
+            yield return new Row { Icon = Icon.Folder, Title = "Open Futon's data folder", Detail = App.Options.DataDir, Invoke = () => SystemActions.Run("explorer.exe", "\"" + App.Options.DataDir + "\"") };
+            yield return new Row { Icon = Icon.Info, Title = "Version", Detail = "Free and open source under the GNU GPL 3.0. github.com/aminulzisan/Futon", Value = () => typeof(FutonApp).Assembly.GetName().Version.ToString(3) };
         }
     }
 
     /// <summary>Finds a program file with the controller alone.</summary>
     internal static class ProgramPicker
     {
-        public static SideMenu Create(LoungeApp app, ItemKind kind)
+        public static SideMenu Create(FutonApp app, ItemKind kind)
         {
             string folder = null;
             return new SideMenu(app, kind == ItemKind.Game ? "Add a game" : "Add an app", "Choose a drive", menu => Rows());
@@ -254,7 +254,7 @@ namespace PadLounge.UI
         }
     }
 
-    /// <summary>Shows exactly what PadLounge reads from the controller.</summary>
+    /// <summary>Shows exactly what Futon reads from the controller.</summary>
     internal sealed class PadTester : Screen
     {
         static readonly PadButton[] Shown_ =
@@ -271,7 +271,7 @@ namespace PadLounge.UI
         readonly Border _card;
         long _backSince;
 
-        public PadTester(LoungeApp app) : base(app)
+        public PadTester(FutonApp app) : base(app)
         {
             // Pictures follow the swap setting, so ask for the opposite one to show the real button.
             static PadButton Real(PadButton b) => !Glyphs.Swapped ? b : b == PadButton.A ? PadButton.B : b == PadButton.B ? PadButton.A : b;
@@ -327,8 +327,8 @@ namespace PadLounge.UI
 
             var back = Glyphs.Swapped ? PadButton.A : PadButton.B;
             if ((s.Buttons & back) == 0) _backSince = 0;
-            else if (_backSince == 0) _backSince = PadLounge.Core.Clock.Ms;
-            else if (PadLounge.Core.Clock.Ms - _backSince > 800) Shell.CloseModal(this);
+            else if (_backSince == 0) _backSince = Futon.Core.Clock.Ms;
+            else if (Futon.Core.Clock.Ms - _backSince > 800) Shell.CloseModal(this);
         }
 
         void Place(int i, float x, float y)

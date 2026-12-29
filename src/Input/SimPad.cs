@@ -5,19 +5,19 @@ using System.IO;
 using System.IO.Pipes;
 using System.Linq;
 using System.Threading;
-using PadLounge.Core;
+using Futon.Core;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     /// <summary>
-    /// A controller that takes its input from a named pipe, for trying PadLounge without hardware. Only used with --sim.
+    /// A controller that takes its input from a named pipe, for trying Futon without hardware. Only used with --sim.
     /// One command per line, one answer per line:
     ///   press A [ms] | down A | up A | stick L|R x y | trigger L|R value | release | family xbox|ps | connect | disconnect
     ///   state | shot file.png
     /// </summary>
     internal sealed class SimPad : IPad
     {
-        public const string PipeName = "PadLoungeSim";
+        public const string PipeName = "FutonSim";
         readonly object _gate = new();
         PadState _state = new() { Battery = 80 };
         PadButton _held;

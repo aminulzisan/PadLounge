@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using static PadLounge.Control.Native;
+using static Futon.Control.Native;
 
-namespace PadLounge.Control
+namespace Futon.Control
 {
     internal enum PadMode { Launcher, Desktop, Game }
 
     /// <summary>
-    /// Decides who the controller belongs to right now: PadLounge's own screens, the desktop, or a game.
+    /// Decides who the controller belongs to right now: Futon's own screens, the desktop, or a game.
     /// Called on every poll, so results are cached until the foreground window changes.
     /// </summary>
     internal sealed class ForegroundWatcher
@@ -22,7 +22,7 @@ namespace PadLounge.Control
         public volatile bool OwnInput;
         public IntPtr HomeWindow;
 
-        /// <summary>Raised once per program that PadLounge cannot control because it runs as administrator.</summary>
+        /// <summary>Raised once per program that Futon cannot control because it runs as administrator.</summary>
         public event Action<string> Blocked;
 
         /// <param name="ruleFor">Returns the mode for a process path and window, or null to decide automatically.</param>
@@ -31,7 +31,7 @@ namespace PadLounge.Control
         public string ProcessPath { get; private set; } = "";
         public IntPtr Window => _window;
 
-        /// <summary>The last window that was not part of PadLounge or the Windows shell.</summary>
+        /// <summary>The last window that was not part of Futon or the Windows shell.</summary>
         public IntPtr LastAppWindow { get; private set; }
 
         public void Invalidate() => _nextCheck = 0;

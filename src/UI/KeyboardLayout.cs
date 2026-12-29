@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using PadLounge.Control;
+using Futon.Control;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     internal enum KeyKind { Character, Shift, Backspace, Enter, Space, CaretLeft, CaretRight, Page, Close, Command }
     internal enum KeyPage { Letters, Symbols, Accents, Shortcuts }

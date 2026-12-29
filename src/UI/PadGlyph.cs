@@ -3,9 +3,9 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using PadLounge.Input;
+using Futon.Input;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>Which controller's symbols to draw.</summary>
     internal static class Glyphs

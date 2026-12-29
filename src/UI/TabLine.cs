@@ -2,9 +2,9 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using PadLounge.Input;
+using Futon.Input;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>The page names at the top left, between the two shoulder buttons that switch them.</summary>
     internal sealed class TabLine : StackPanel

@@ -6,10 +6,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
-using PadLounge.Core;
-using PadLounge.Library;
+using Futon.Core;
+using Futon.Library;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>The information cards under a game. Each one is there only if this PC really has the facts for it.</summary>
     internal static class FactCards

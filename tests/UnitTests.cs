@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Windows.Input;
-using PadLounge.Control;
-using PadLounge.Core;
-using PadLounge.Input;
-using PadLounge.Library;
-using PadLounge.UI;
+using Futon.Control;
+using Futon.Core;
+using Futon.Input;
+using Futon.Library;
+using Futon.UI;
 
-namespace PadLounge.Tests
+namespace Futon.Tests
 {
     /// <summary>Presses, holds and repeats, driven with a made-up clock.</summary>
     internal static class PadTrackerTests
@@ -422,7 +422,7 @@ namespace PadLounge.Tests
     {
         static T InFolder<T>(Func<string, T> work)
         {
-            var folder = Path.Combine(Path.GetTempPath(), "padlounge-tests-" + Guid.NewGuid().ToString("N"));
+            var folder = Path.Combine(Path.GetTempPath(), "futon-tests-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
             try { return work(folder); } finally { Directory.Delete(folder, true); }
         }

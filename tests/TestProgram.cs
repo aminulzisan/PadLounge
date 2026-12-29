@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 
-namespace PadLounge.Tests
+namespace Futon.Tests
 {
     [AttributeUsage(AttributeTargets.Method)] internal sealed class TestAttribute : Attribute { }
 

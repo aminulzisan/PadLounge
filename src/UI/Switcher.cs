@@ -5,11 +5,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
-using PadLounge.Control;
-using PadLounge.Input;
-using PadLounge.Library;
+using Futon.Control;
+using Futon.Input;
+using Futon.Library;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>Every open window as a live picture, to switch to or close.</summary>
     internal sealed class Switcher : ActiveOverlay
@@ -29,7 +29,7 @@ namespace PadLounge.UI
         IntPtr _askForce;
         double _width, _height;
 
-        public Switcher(LoungeApp app) : base(app, false)
+        public Switcher(FutonApp app) : base(app, false)
         {
             var plain = new LinearGradientBrush(Backdrop.At(0), Backdrop.At(1), 90);
             plain.Freeze();

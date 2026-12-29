@@ -8,18 +8,18 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
-using PadLounge.Control;
-using PadLounge.UI;
+using Futon.Control;
+using Futon.UI;
 
-namespace PadLounge.Tests
+namespace Futon.Tests
 {
     /// <summary>
-    /// Drives a running PadLounge with a simulated controller, against two invisible windows of its own.
+    /// Drives a running Futon with a simulated controller, against two invisible windows of its own.
     /// Nothing appears on the screen and no real mouse or key input is sent, so it is safe to run while using the PC.
     /// </summary>
     internal static class DesktopTest
     {
-        const string A = "PadLounge test window A", B = "PadLounge test window B";
+        const string A = "Futon test window A", B = "Futon test window B";
 
         sealed class Target : Form
         {
@@ -32,7 +32,7 @@ namespace PadLounge.Tests
         static StreamWriter _writer;
         static int _passed, _failed;
 
-        static string Say(string command) { _writer.WriteLine(command); return _reader.ReadLine() ?? throw new Exception("PadLounge closed the connection"); }
+        static string Say(string command) { _writer.WriteLine(command); return _reader.ReadLine() ?? throw new Exception("Futon closed the connection"); }
         static string State(string name) => new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(Say("state")).TryGetValue(name, out var v) ? v?.ToString() ?? "" : "";
         static void Press(params string[] buttons) { foreach (var b in buttons) { Say("press " + b); Thread.Sleep(40); } }
 
@@ -65,10 +65,10 @@ namespace PadLounge.Tests
             return last;
         }
 
-        /// <summary>With PADLOUNGE_SHOTS set to a folder, pictures of what PadLounge shows along the way are kept there.</summary>
+        /// <summary>With FUTON_SHOTS set to a folder, pictures of what Futon shows along the way are kept there.</summary>
         static void Shoot(string name)
         {
-            var folder = Environment.GetEnvironmentVariable("PADLOUNGE_SHOTS");
+            var folder = Environment.GetEnvironmentVariable("FUTON_SHOTS");
             if (string.IsNullOrEmpty(folder)) return;
             Thread.Sleep(700);
             Say("shot " + Path.Combine(folder, name + ".png"));
@@ -93,9 +93,9 @@ namespace PadLounge.Tests
             ready.WaitOne();
             IntPtr ha = Native.FindWindow(null, A), hb = Native.FindWindow(null, B);
 
-            using var pipe = new NamedPipeClientStream("PadLoungeSim");
+            using var pipe = new NamedPipeClientStream("FutonSim");
             try { pipe.Connect(3000); }
-            catch (TimeoutException) { Console.WriteLine("Start PadLounge first: dist\\PadLounge.exe --offscreen --data <empty folder>"); return 2; }
+            catch (TimeoutException) { Console.WriteLine("Start Futon first: dist\\Futon.exe --offscreen --data <empty folder>"); return 2; }
             _reader = new StreamReader(pipe);
             _writer = new StreamWriter(pipe) { AutoFlush = true };
             var time = Stopwatch.StartNew();
@@ -115,7 +115,7 @@ namespace PadLounge.Tests
         }
 
         /// <summary>
-        /// The same thing for real: PadLounge full screen, real focus changes, real key presses and clicks into a small window of this test.
+        /// The same thing for real: Futon full screen, real focus changes, real key presses and clicks into a small window of this test.
         /// It takes the screen for about ten seconds, and gives up if anything else comes to the front.
         /// </summary>
         public static int RunReal(string exe, string data)
@@ -144,13 +144,13 @@ namespace PadLounge.Tests
 
             using var process = Process.Start(new ProcessStartInfo(exe, "--sim --data \"" + data + "\"") { UseShellExecute = false });
             var time = Stopwatch.StartNew();
-            using var pipe = new NamedPipeClientStream("PadLoungeSim");
+            using var pipe = new NamedPipeClientStream("FutonSim");
             try
             {
                 pipe.Connect(8000);
                 _reader = new StreamReader(pipe);
                 _writer = new StreamWriter(pipe) { AutoFlush = true };
-                Expect("PadLounge starts full screen and in front", () => State("homeActive") == "True", 5000);
+                Expect("Futon starts full screen and in front", () => State("homeActive") == "True", 5000);
                 Thread.Sleep(600);
                 Say("shot " + Path.Combine(data, "real-home.png"));
                 Say("front " + A);
@@ -178,8 +178,8 @@ namespace PadLounge.Tests
             }
             catch (Exception ex) { _failed++; Console.WriteLine("  FAIL  stopped: " + ex.Message); }
             try { Say("release"); Say("exit"); } catch (Exception) { }
-            if (!process.WaitForExit(4000)) { process.Kill(); _failed++; Console.WriteLine("  FAIL  PadLounge did not exit"); }
-            else { _passed++; Console.WriteLine("  ok    PadLounge exits cleanly"); }
+            if (!process.WaitForExit(4000)) { process.Kill(); _failed++; Console.WriteLine("  FAIL  Futon did not exit"); }
+            else { _passed++; Console.WriteLine("  ok    Futon exits cleanly"); }
             Cursor.Position = cursor;
             Native.SetForegroundWindow(user);
             Console.WriteLine($"{_passed} passed, {_failed} failed in {time.ElapsedMilliseconds} ms");

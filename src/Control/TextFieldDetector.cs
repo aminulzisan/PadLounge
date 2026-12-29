@@ -1,9 +1,9 @@
 using System;
 using System.Threading;
 using System.Windows.Automation;
-using PadLounge.Core;
+using Futon.Core;
 
-namespace PadLounge.Control
+namespace Futon.Control
 {
     /// <summary>
     /// After a click, checks whether it landed in a text box so the keyboard can open by itself.

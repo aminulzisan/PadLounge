@@ -3,10 +3,10 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Management;
 using System.Security.Principal;
-using PadLounge.Core;
+using Futon.Core;
 using Microsoft.Win32;
 
-namespace PadLounge.Control
+namespace Futon.Control
 {
     /// <summary>Power, brightness, startup and other machine-level switches.</summary>
     internal static class SystemActions
@@ -79,13 +79,13 @@ namespace PadLounge.Control
 
         public static bool StartsWithWindows
         {
-            get { using var key = Registry.CurrentUser.OpenSubKey(RunKey); return key?.GetValue("PadLounge") is string; }
+            get { using var key = Registry.CurrentUser.OpenSubKey(RunKey); return key?.GetValue("Futon") is string; }
             set
             {
                 if (Skip("Start with Windows: " + value)) return;
                 using var key = Registry.CurrentUser.CreateSubKey(RunKey);
-                if (value) key.SetValue("PadLounge", $"\"{ExePath}\" --startup");
-                else key.DeleteValue("PadLounge", false);
+                if (value) key.SetValue("Futon", $"\"{ExePath}\" --startup");
+                else key.DeleteValue("Futon", false);
             }
         }
 

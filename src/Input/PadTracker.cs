@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     /// <summary>
     /// Turns raw controller readings into events: presses, releases, held repeats, and the Guide tap and hold.

@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace PadLounge.Control
+namespace Futon.Control
 {
     internal static class Native
     {

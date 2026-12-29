@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
-using PadLounge.Core;
-using PadLounge.Input;
+using Futon.Core;
+using Futon.Input;
 
-namespace PadLounge.Tests
+namespace Futon.Tests
 {
     /// <summary>PS4 and PS5 controllers, including those made by other companies.</summary>
     internal static class PlayStationFormatTests
@@ -264,7 +264,7 @@ namespace PadLounge.Tests
                 Check.True(layout.Has(HidAxis.X) && layout.Has(HidAxis.Rx) && layout.Has(HidAxis.Z) && !layout.Has(HidAxis.Rz), "axes");
                 Check.True(layout.LooksLikeGamepad(caps, 0x1234), "is a gamepad");
 
-                // Windows itself writes the report, PadLounge reads it back.
+                // Windows itself writes the report, Futon reads it back.
                 var report = new byte[caps.InputLength];
                 uint two = 2;
                 Check.Equal(HidLayout.Success, HidP_SetUsages(0, 9, 0, new ushort[] { 1, 10 }, ref two, data, report, (uint)report.Length));

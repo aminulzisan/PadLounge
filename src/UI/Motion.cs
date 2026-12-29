@@ -4,7 +4,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>
     /// The curve everything moves on: a spring that never overshoots. It leaves quickly, then settles for a long time,
@@ -88,7 +88,7 @@ namespace PadLounge.UI
 
     /// <summary>
     /// The outline that shows where you are: a fine white line with a soft halo, and a glint of light that travels across it
-    /// when it arrives and now and then while it stays. Nothing runs between glints, or while another program is in use, so PadLounge costs a game nothing.
+    /// when it arrives and now and then while it stays. Nothing runs between glints, or while another program is in use, so Futon costs a game nothing.
     /// </summary>
     internal sealed class FocusRing : FrameworkElement
     {

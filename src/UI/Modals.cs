@@ -6,11 +6,11 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
-using PadLounge.Control;
-using PadLounge.Input;
-using PadLounge.Library;
+using Futon.Control;
+using Futon.Input;
+using Futon.Library;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>A panel that slides in from the right with a title and a list.</summary>
     internal sealed class SideMenu : Screen
@@ -24,7 +24,7 @@ namespace PadLounge.UI
         public string Subtitle { set => _subtitle.Text = value; }
         public override string Focused => _title.Text + " > " + List.Selected?.Title;
 
-        public SideMenu(LoungeApp app, string title, string subtitle, Func<SideMenu, IEnumerable<Row>> rows) : base(app)
+        public SideMenu(FutonApp app, string title, string subtitle, Func<SideMenu, IEnumerable<Row>> rows) : base(app)
         {
             _rows = rows;
             var column = new DockPanel();
@@ -61,7 +61,7 @@ namespace PadLounge.UI
         readonly PillRow _buttons = new();
         readonly Border _card;
 
-        public ConfirmDialog(LoungeApp app, string title, string message, string yes, Action confirmed, string no = "Cancel", Action declined = null) : base(app)
+        public ConfirmDialog(FutonApp app, string title, string message, string yes, Action confirmed, string no = "Cancel", Action declined = null) : base(app)
         {
             var text = Ui.Text(message, 25, Theme.Dim);
             text.TextWrapping = TextWrapping.Wrap;
@@ -104,7 +104,7 @@ namespace PadLounge.UI
         public override bool Dims => false;
         public override bool Immersive => true;
 
-        public LaunchOverlay(LoungeApp app, LibraryItem item) : base(app)
+        public LaunchOverlay(FutonApp app, LibraryItem item) : base(app)
         {
             _item = item;
             var shade = new RadialGradientBrush(Theme.Alpha(Theme.InkColor, 0.66), Theme.Alpha(Theme.InkColor, 0.28)) { RadiusX = 0.6, RadiusY = 0.6 };
@@ -125,7 +125,7 @@ namespace PadLounge.UI
             _timer.Tick += (_, _) => Tick();
         }
 
-        static FrameworkElement Face(LoungeApp app, LibraryItem item)
+        static FrameworkElement Face(FutonApp app, LibraryItem item)
         {
             var name = Ui.Text(item.Name, 76, null, true, true).At(h: HorizontalAlignment.Center, v: VerticalAlignment.Center);
             if (item.Logo != null)
@@ -180,9 +180,9 @@ namespace PadLounge.UI
     /// <summary>Everything you can do with one game or app.</summary>
     internal static class ItemMenu
     {
-        public static SideMenu Create(LoungeApp app, LibraryItem item) => new(app, item.Name, item.Source == "Windows" ? "App" : item.Source, menu => Rows(app, item, menu));
+        public static SideMenu Create(FutonApp app, LibraryItem item) => new(app, item.Name, item.Source == "Windows" ? "App" : item.Source, menu => Rows(app, item, menu));
 
-        static IEnumerable<Row> Rows(LoungeApp app, LibraryItem item, SideMenu menu)
+        static IEnumerable<Row> Rows(FutonApp app, LibraryItem item, SideMenu menu)
         {
             var library = app.Library;
             var game = item.Kind == ItemKind.Game;
@@ -202,15 +202,15 @@ namespace PadLounge.UI
             if (!string.IsNullOrEmpty(folder) && System.IO.Directory.Exists(folder))
                 yield return new Row { Icon = Icon.Folder, Title = "Open folder", Invoke = () => { menu.Close(); SystemActions.Run("explorer.exe", "\"" + folder + "\""); } };
             if (library.IsCustom(item))
-                yield return new Row { Icon = Icon.Delete, Title = "Remove from PadLounge", Detail = "The program itself stays on your PC", Danger = true, Invoke = () => { menu.Close(); library.RemoveCustom(item); } };
+                yield return new Row { Icon = Icon.Delete, Title = "Remove from Futon", Detail = "The program itself stays on your PC", Danger = true, Invoke = () => { menu.Close(); library.RemoveCustom(item); } };
         }
     }
 
     internal static class PowerMenu
     {
-        public static SideMenu Create(LoungeApp app) => new(app, "Power", null, menu => Rows(app, act => { menu.Close(); act(); }));
+        public static SideMenu Create(FutonApp app) => new(app, "Power", null, menu => Rows(app, act => { menu.Close(); act(); }));
 
-        static IEnumerable<Row> Rows(LoungeApp app, Action<Action> run)
+        static IEnumerable<Row> Rows(FutonApp app, Action<Action> run)
         {
             void ask(string title, string message, string yes, Action act) => app.Home.OpenModal(new ConfirmDialog(app, title, message, yes, act));
             yield return new Row { Icon = Icon.Moon, Title = "Sleep", Invoke = () => run(SystemActions.Sleep) };
@@ -218,9 +218,9 @@ namespace PadLounge.UI
             yield return new Row { Icon = Icon.Power, Title = "Shut down", Invoke = () => run(() => ask("Shut down this PC?", "Open games and apps will close. Save your progress first.", "Shut down", SystemActions.ShutDown)) };
             yield return new Row { Icon = Icon.Lock, Title = "Lock", Detail = "You need a keyboard or Windows Hello to unlock", Invoke = () => run(SystemActions.Lock) };
             yield return new Row { Icon = Icon.SignOut, Title = "Sign out", Detail = "You need a keyboard or Windows Hello to sign in", Invoke = () => run(() => ask("Sign out?", "Open games and apps will close. You need a keyboard or Windows Hello to sign in again.", "Sign out", SystemActions.SignOut)) };
-            yield return Row.Section("PadLounge");
+            yield return Row.Section("Futon");
             yield return new Row { Icon = Icon.Desktop, Title = "Go to the desktop", Detail = "The controller becomes a mouse", Invoke = () => run(app.ShowDesktop) };
-            yield return new Row { Icon = Icon.Close, Title = "Exit PadLounge", Detail = "The controller stops working as a mouse", Invoke = () => run(() => ask("Exit PadLounge?", "The controller will stop controlling Windows until you open PadLounge again.", "Exit", app.Exit)) };
+            yield return new Row { Icon = Icon.Close, Title = "Exit Futon", Detail = "The controller stops working as a mouse", Invoke = () => run(() => ask("Exit Futon?", "The controller will stop controlling Windows until you open Futon again.", "Exit", app.Exit)) };
         }
     }
 
@@ -234,9 +234,9 @@ namespace PadLounge.UI
         readonly bool _welcome;
         int _page;
 
-        static readonly string[] Titles = { "Welcome to PadLounge", "On the desktop", "Moving windows", "Typing" };
+        static readonly string[] Titles = { "Welcome to Futon", "On the desktop", "Moving windows", "Typing" };
 
-        public ControlsGuide(LoungeApp app, bool welcome) : base(app)
+        public ControlsGuide(FutonApp app, bool welcome) : base(app)
         {
             _welcome = welcome;
             _page = welcome ? 0 : 1;
@@ -263,7 +263,7 @@ namespace PadLounge.UI
             switch (_page)
             {
                 case 0:
-                    Say("PadLounge runs your PC from a controller: start games, move windows, use the mouse, type and change settings.");
+                    Say("Futon runs your PC from a controller: start games, move windows, use the mouse, type and change settings.");
                     Line("Open the Control Center, from any game or app", PadButton.Guide);
                     Line("Hold it to come back to this screen", PadButton.Guide);
                     Line("Press both together if your controller has no such button", PadButton.View, PadButton.Menu);

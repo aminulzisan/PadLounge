@@ -9,12 +9,12 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using PadLounge.Control;
-using PadLounge.Core;
-using PadLounge.Input;
-using PadLounge.UI;
+using Futon.Control;
+using Futon.Core;
+using Futon.Input;
+using Futon.UI;
 
-namespace PadLounge
+namespace Futon
 {
     internal static class Program
     {
@@ -25,7 +25,7 @@ namespace PadLounge
         {
             var options = Options.Parse(args);
             Directory.CreateDirectory(options.DataDir);
-            var name = "Local\\PadLounge" + (options.Simulate ? ".Sim" : "");
+            var name = "Local\\Futon" + (options.Simulate ? ".Sim" : "");
 
             // An elevated copy and a normal one must still find each other, so say exactly who may use these.
             var user = WindowsIdentity.GetCurrent().User;
@@ -65,7 +65,7 @@ namespace PadLounge
             }
 
             var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-            var app = new LoungeApp(options, pad);
+            var app = new FutonApp(options, pad);
             application.DispatcherUnhandledException += (_, e) => { Log.Error("User interface", e.Exception); app.ReleaseHeldKeys(); e.Handled = true; };
             AppDomain.CurrentDomain.UnhandledException += (_, e) => { Log.Error("Crash", e.ExceptionObject as Exception); app.ReleaseHeldKeys(); };
 
@@ -75,7 +75,7 @@ namespace PadLounge
                 catch (Exception ex)
                 {
                     Log.Error("Startup", ex);
-                    MessageBox.Show("PadLounge could not start.\n\n" + ex.Message + "\n\nDetails are in " + Path.Combine(options.DataDir, "padlounge.log"), "PadLounge", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Futon could not start.\n\n" + ex.Message + "\n\nDetails are in " + Path.Combine(options.DataDir, "futon.log"), "Futon", MessageBoxButton.OK, MessageBoxImage.Error);
                     application.Shutdown(1);
                     return;
                 }
@@ -92,14 +92,14 @@ namespace PadLounge
 
         // ---- Answers for the simulated controller ----------------------------------------------------------------
 
-        static string Answer(LoungeApp app, string command, string argument)
+        static string Answer(FutonApp app, string command, string argument)
         {
             switch (command)
             {
                 case "state": return new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(app.DescribeState());
                 case "shot": Picture(app.VisibleWindow, argument); return "ok";
                 case "frames": return Frames(argument);
-                case "toast": app.Notify(PadLounge.UI.Icon.Info, argument); return "ok";
+                case "toast": app.Notify(Futon.UI.Icon.Info, argument); return "ok";
                 case "hid": return Generic(app, argument);
                 case "sent": return TestGuard.TakeSent();
                 case "front": WindowManager.Focus(Native.FindWindow(null, argument)); return "ok";       // only ever a test window: others are locked
@@ -111,7 +111,7 @@ namespace PadLounge
         static HidPad _generic;
 
         /// <summary>"hid 3 0 0.5 0.5 0.5 0.5" is a gamepad without a known layout: buttons as a number, directions, then X, Y, Z and Rz. "hid off" unplugs it.</summary>
-        static string Generic(LoungeApp app, string argument)
+        static string Generic(FutonApp app, string argument)
         {
             if (argument == "off") { _generic?.Close(); _generic = null; return "ok"; }
             var p = argument.Split(' ').Select(v => float.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
@@ -143,7 +143,7 @@ namespace PadLounge
             _frame = now;
         }
 
-        /// <summary>Draws one of PadLounge's own windows to a file. Other programs on the screen are never included.</summary>
+        /// <summary>Draws one of Futon's own windows to a file. Other programs on the screen are never included.</summary>
         static void Picture(Window window, string file)
         {
             var visual = (FrameworkElement)window.Content;

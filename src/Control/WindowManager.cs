@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
-using PadLounge.Core;
-using static PadLounge.Control.Native;
+using Futon.Core;
+using static Futon.Control.Native;
 
-namespace PadLounge.Control
+namespace Futon.Control
 {
     internal enum SnapZone { None, Left, Right, Maximized, TopLeft, TopRight, BottomLeft, BottomRight, Minimized }
     internal enum Direction { Up, Down, Left, Right }
@@ -191,7 +191,7 @@ namespace PadLounge.Control
             Forget(h);
         }
 
-        /// <summary>Windows PadLounge must leave alone: the desktop and taskbar, and in a test run every window that is not part of the test.</summary>
+        /// <summary>Windows Futon must leave alone: the desktop and taskbar, and in a test run every window that is not part of the test.</summary>
         static bool Locked(IntPtr h) => IsShell(h) || TestGuard.Blocks(h);
 
         static void Forget(IntPtr h) { lock (Zones) Zones.Remove(h); }

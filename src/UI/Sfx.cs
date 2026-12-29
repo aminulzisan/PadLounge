@@ -3,7 +3,7 @@ using System.IO;
 using System.Media;
 using System.Text;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>Short interface sounds, generated in memory so there are no audio files to ship.</summary>
     internal static class Sfx

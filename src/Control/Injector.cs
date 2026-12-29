@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using PadLounge.Core;
-using static PadLounge.Control.Native;
+using Futon.Core;
+using static Futon.Control.Native;
 
-namespace PadLounge.Control
+namespace Futon.Control
 {
     internal enum MouseKey { Left, Right, Middle }
 
@@ -18,14 +18,14 @@ namespace PadLounge.Control
     }
 
     /// <summary>
-    /// When PadLounge runs with a simulated controller, it may only touch PadLounge's own windows and the test window,
+    /// When Futon runs with a simulated controller, it may only touch Futon's own windows and the test window,
     /// so an automated test can never click or type in the programs of the person using the PC.
     /// </summary>
     internal static class TestGuard
     {
-        /// <summary>Set for every simulated run: input and window changes then only reach PadLounge and its own test program.</summary>
+        /// <summary>Set for every simulated run: input and window changes then only reach Futon and its own test program.</summary>
         public static bool Active;
-        /// <summary>PadLounge's windows are drawn outside the screen and never take focus, so a test can run while someone uses the PC.</summary>
+        /// <summary>Futon's windows are drawn outside the screen and never take focus, so a test can run while someone uses the PC.</summary>
         public static bool OffScreen;
 
         static readonly System.Text.StringBuilder Sent = new();
@@ -59,7 +59,7 @@ namespace PadLounge.Control
         {
             if (!Active) return false;
             GetWindowThreadProcessId(window, out var pid);
-            return !WindowManager.IsOwn(window) && !WindowManager.ProcessPath(pid).EndsWith("\\PadLounge.Tests.exe", StringComparison.OrdinalIgnoreCase);
+            return !WindowManager.IsOwn(window) && !WindowManager.ProcessPath(pid).EndsWith("\\Futon.Tests.exe", StringComparison.OrdinalIgnoreCase);
         }
     }
 
@@ -138,7 +138,7 @@ namespace PadLounge.Control
             if (list.Count > 0) Send(list.ToArray());
         }
 
-        /// <summary>An empty mouse event. Windows then treats PadLounge as the latest input source and lets it change focus.</summary>
+        /// <summary>An empty mouse event. Windows then treats Futon as the latest input source and lets it change focus.</summary>
         public static void Nudge() => SendInput(1, new[] { Mouse(0) }, InputSize);
     }
 }

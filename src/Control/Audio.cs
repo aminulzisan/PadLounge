@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
-using PadLounge.Core;
+using Futon.Core;
 
-namespace PadLounge.Control
+namespace Futon.Control
 {
     /// <summary>Master volume of the default speakers or headphones.</summary>
     internal static class Audio

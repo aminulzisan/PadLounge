@@ -1,9 +1,9 @@
 using System;
 using System.Threading;
-using PadLounge.Core;
+using Futon.Core;
 using Microsoft.Win32.SafeHandles;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     /// <summary>Decodes DualSense and DualShock 4 input reports. Pure byte work, so it is unit tested.</summary>
     internal static class SonyReport

@@ -5,10 +5,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using PadLounge.Control;
-using PadLounge.Core;
+using Futon.Control;
+using Futon.Core;
 
-namespace PadLounge.Library
+namespace Futon.Library
 {
     /// <summary>The list of games and apps, what you have done with them, and which ones are running.</summary>
     internal sealed class LibraryService : IDisposable
@@ -181,7 +181,7 @@ namespace PadLounge.Library
 
         public bool Launch(LibraryItem item)
         {
-            if (TestGuard.Active && !item.Target.EndsWith("\\PadLounge.Tests.exe", StringComparison.OrdinalIgnoreCase)) { Log.Info("Dry run: launch " + item.Id); return true; }
+            if (TestGuard.Active && !item.Target.EndsWith("\\Futon.Tests.exe", StringComparison.OrdinalIgnoreCase)) { Log.Info("Dry run: launch " + item.Id); return true; }
             try
             {
                 var info = new ProcessStartInfo(item.Target, item.Arguments ?? "") { UseShellExecute = true };

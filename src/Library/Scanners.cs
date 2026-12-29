@@ -5,10 +5,10 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
-using PadLounge.Core;
+using Futon.Core;
 using Microsoft.Win32;
 
-namespace PadLounge.Library
+namespace Futon.Library
 {
     /// <summary>
     /// One method per store. Each reads only files and registry keys that are already on this PC: nothing goes online.

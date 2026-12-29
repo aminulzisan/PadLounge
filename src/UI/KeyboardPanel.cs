@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using PadLounge.Input;
+using Futon.Input;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>What a press on the keyboard asks for. The owner decides whether it goes to another app or to a search box.</summary>
     internal interface IKeySink

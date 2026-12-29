@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     /// <summary>
     /// Asks for one button after another on a gamepad and builds the map from the answers. It has no user interface of its own.

@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Web.Script.Serialization;
-using PadLounge.Core;
+using Futon.Core;
 
-namespace PadLounge.Library
+namespace Futon.Library
 {
     internal enum ItemKind { Game, App }
 
-    /// <summary>What PadLounge remembers about an item between scans.</summary>
+    /// <summary>What Futon remembers about an item between scans.</summary>
     internal sealed class ItemMeta
     {
         public long LastPlayed { get; set; }

@@ -5,10 +5,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
-using PadLounge.Core;
-using PadLounge.Library;
+using Futon.Core;
+using Futon.Library;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>One game or app: its cover, or its icon on a plain dark card.</summary>
     internal sealed class Tile : Grid

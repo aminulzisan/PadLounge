@@ -1,4 +1,4 @@
-# Draws padlounge.ico and logo.png, a gamepad on dark graphite. Run it again only to change the icon.
+# Draws futon.ico and logo.png, a gamepad on dark graphite. Run it again only to change the icon.
 Add-Type -AssemblyName System.Drawing
 $out = New-Object IO.MemoryStream
 $images = foreach ($size in 16, 20, 24, 32, 40, 48, 64, 128, 256) {
@@ -62,4 +62,4 @@ foreach ($i in $images) {
 }
 foreach ($i in $images) { $w.Write($i.Bytes) }
 $w.Flush()
-[IO.File]::WriteAllBytes("$PSScriptRoot\padlounge.ico", $out.ToArray())
+[IO.File]::WriteAllBytes("$PSScriptRoot\futon.ico", $out.ToArray())

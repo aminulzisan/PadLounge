@@ -4,12 +4,12 @@ using System.IO;
 using System.Text;
 using System.Web.Script.Serialization;
 
-[assembly: System.Reflection.AssemblyTitle("PadLounge")]
-[assembly: System.Reflection.AssemblyProduct("PadLounge")]
+[assembly: System.Reflection.AssemblyTitle("Futon")]
+[assembly: System.Reflection.AssemblyProduct("Futon")]
 [assembly: System.Reflection.AssemblyDescription("Controller launcher and desktop control for Windows")]
 [assembly: System.Reflection.AssemblyCopyright("Copyright (C) 2026 aminulzisan. Free software under the GNU GPL 3.0.")]
-[assembly: System.Reflection.AssemblyVersion("0.9.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.9.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.9.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.9.1.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 
 namespace System.Runtime.CompilerServices
@@ -18,7 +18,7 @@ namespace System.Runtime.CompilerServices
     internal static class IsExternalInit { }
 }
 
-namespace PadLounge.Core
+namespace Futon.Core
 {
     internal static class MathX
     {
@@ -41,7 +41,7 @@ namespace PadLounge.Core
 
         public static void Open(string dataDir)
         {
-            _path = Path.Combine(dataDir, "padlounge.log");
+            _path = Path.Combine(dataDir, "futon.log");
             try
             {
                 var info = new FileInfo(_path);
@@ -134,11 +134,11 @@ namespace PadLounge.Core
             }
             if (o.DataDir == null)
             {
-                // A "data" folder next to the exe makes PadLounge fully portable.
+                // A "data" folder next to the exe makes Futon fully portable.
                 var portable = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "data");
                 o.DataDir = Directory.Exists(portable)
                     ? portable
-                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PadLounge");
+                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Futon");
             }
             return o;
         }

@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
-using PadLounge.Core;
+using Futon.Core;
 using Microsoft.Win32.SafeHandles;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     /// <summary>The parts of the Windows HID, setup and file interfaces needed to find controllers and talk to them.</summary>
     internal static class Hid

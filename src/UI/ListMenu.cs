@@ -5,10 +5,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
-using PadLounge.Core;
-using PadLounge.Input;
+using Futon.Core;
+using Futon.Input;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>One line in a menu. Which parts are filled in decides whether it is a command, a switch, a choice or a slider.</summary>
     internal sealed class Row

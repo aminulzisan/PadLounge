@@ -1,6 +1,6 @@
 # Third-party notices
 
-PadLounge contains no third-party code and no third-party packages.
+Futon contains no third-party code and no third-party packages.
 
 ## SDL
 
@@ -18,4 +18,4 @@ The USB vendor and product numbers in `src/Input/PadModels.cs`, and the report f
 
 ## Trademarks
 
-PlayStation, PS4, PS5, DualSense and DualShock are trademarks of Sony Interactive Entertainment. Xbox and Windows are trademarks of Microsoft. All other names belong to their owners. PadLounge is not made, approved or supported by any of them.
+PlayStation, PS4, PS5, DualSense and DualShock are trademarks of Sony Interactive Entertainment. Xbox and Windows are trademarks of Microsoft. All other names belong to their owners. Futon is not made, approved or supported by any of them.

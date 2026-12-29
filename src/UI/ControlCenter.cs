@@ -4,12 +4,12 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using PadLounge.Control;
-using PadLounge.Input;
-using PadLounge.Library;
-using Symbols = PadLounge.UI.Icon;
+using Futon.Control;
+using Futon.Input;
+using Futon.Library;
+using Symbols = Futon.UI.Icon;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>The strip along the bottom that opens over any game or app with the Guide button.</summary>
     internal sealed class ControlCenter : ActiveOverlay
@@ -47,7 +47,7 @@ namespace PadLounge.UI
         AppWindow _target;
         LibraryItem _item;
 
-        public ControlCenter(LoungeApp app) : base(app, true)
+        public ControlCenter(FutonApp app) : base(app, true)
         {
             var shade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
             foreach (var (at, strength) in new[] { (0, 0), (0.12, 0.18), (0.26, 0.55), (0.42, 0.84), (0.6, 0.94), (1, 0.97) }) shade.GradientStops.Add(new GradientStop(Theme.Alpha(Theme.InkColor, strength), at));
@@ -113,7 +113,7 @@ namespace PadLounge.UI
         protected override void Opening()
         {
             var front = ReturnTo;
-            // Over a game, show that game. From PadLounge's own screen, show whatever was used last.
+            // Over a game, show that game. From Futon's own screen, show whatever was used last.
             var windows = WindowManager.List();
             _target = windows.FirstOrDefault(w => w.Handle == front) ?? (WindowManager.IsOwn(front) ? windows.FirstOrDefault(w => !w.Minimized) : null);
             _item = _target == null ? null : App.Library.Find(_target.ProcessPath, _target.Aumid);
@@ -124,7 +124,7 @@ namespace PadLounge.UI
             _onCard = false;
             Build();
             BuildCard(0);
-            // PadLounge's own screen already shows the time and battery at the top.
+            // Futon's own screen already shows the time and battery at the top.
             _status.Children.Clear();
             if (!WindowManager.IsOwn(front)) _status.Children.Add(new StatusLine(App, 25));
             Draw();
@@ -253,7 +253,7 @@ namespace PadLounge.UI
             _line.InvalidateMeasure();
             _line.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             var room = Math.Max(0, (_width - Side * 2 - _line.DesiredSize.Width) / 2);
-            var x = PadLounge.Core.MathX.Clamp((_index - (_tools.Count - 1) / 2.0) * (Size + Apart), -room, room);
+            var x = Futon.Core.MathX.Clamp((_index - (_tools.Count - 1) / 2.0) * (Size + Apart), -room, room);
             if (_named < 0) _under.Jump(TranslateTransform.XProperty, x); else _under.Glide(TranslateTransform.XProperty, x, 340);
             if (_named != _index) { _line.Jump(OpacityProperty, _named < 0 ? 0 : 0.35); _line.Fade(1, 200); }
             _named = _index;
@@ -273,7 +273,7 @@ namespace PadLounge.UI
                     Sfx.Move();
                     break;
                 case PadButton.Up or PadButton.Down when !_onCard && t.Get != null:
-                    t.Set(PadLounge.Core.MathX.Clamp(t.Get() + (b == PadButton.Up ? t.Step : -t.Step), 0, 100));
+                    t.Set(Futon.Core.MathX.Clamp(t.Get() + (b == PadButton.Up ? t.Step : -t.Step), 0, 100));
                     Sfx.Move();
                     break;
                 case PadButton.Up when !_onCard && !repeat && _pills.Count > 0: _onCard = true; Sfx.Move(); break;

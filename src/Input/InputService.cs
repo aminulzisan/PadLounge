@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
-using PadLounge.Core;
+using Futon.Core;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     /// <summary>Polls every controller on its own thread and reports one merged stream of events.</summary>
     internal sealed class InputService : IDisposable
@@ -33,7 +33,7 @@ namespace PadLounge.Input
         public event Action<IPad, bool> ConnectionChanged;
         public event Action ActivePadChanged;
 
-        /// <summary>Set while a game has the controller: PadLounge then only watches for the Guide button.</summary>
+        /// <summary>Set while a game has the controller: Futon then only watches for the Guide button.</summary>
         public volatile bool LowPower;
 
         public InputService(Settings settings, IPad simulated)

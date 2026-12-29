@@ -8,19 +8,19 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
-using PadLounge.Control;
-using PadLounge.Core;
-using PadLounge.Input;
-using PadLounge.Library;
-using PadLounge.UI;
+using Futon.Control;
+using Futon.Core;
+using Futon.Input;
+using Futon.Library;
+using Futon.UI;
 using Microsoft.Win32;
 using Forms = System.Windows.Forms;
-using Symbols = PadLounge.UI.Icon;
+using Symbols = Futon.UI.Icon;
 
-namespace PadLounge
+namespace Futon
 {
     /// <summary>Owns every service and window, and sends each controller event to whoever should have it.</summary>
-    internal sealed class LoungeApp
+    internal sealed class FutonApp
     {
         public readonly Options Options;
         public readonly Settings Settings;
@@ -50,7 +50,7 @@ namespace PadLounge
         volatile string _lastGame;
         long _lastGameSeen;
 
-        public LoungeApp(Options options, SimPad simulated)
+        public FutonApp(Options options, SimPad simulated)
         {
             Options = options;
             _ui = Dispatcher.CurrentDispatcher;
@@ -87,7 +87,7 @@ namespace PadLounge
             WindowManager.Focus(Home.Handle);
             if (!Settings.SeenWelcome) Home.OpenModal(new ControlsGuide(this, true));
 
-            Watcher.Blocked += title => Ui(() => Notify(Symbols.Shield, $"{title} runs as administrator, so Windows blocks the controller there. Restart PadLounge as administrator in Settings to use it."));
+            Watcher.Blocked += title => Ui(() => Notify(Symbols.Shield, $"{title} runs as administrator, so Windows blocks the controller there. Restart Futon as administrator in Settings to use it."));
             _driver.KeyboardRequested += () => Ui(ToggleKeyboard);
             _driver.SwitcherRequested += () => Ui(ShowSwitcher);
             _driver.HomeRequested += () => Ui(ShowHome);
@@ -109,15 +109,15 @@ namespace PadLounge
         void CreateTray()
         {
             var menu = new Forms.ContextMenuStrip();
-            menu.Items.Add("Open PadLounge", null, (_, _) => ShowHome());
+            menu.Items.Add("Open Futon", null, (_, _) => ShowHome());
             menu.Items.Add("Exit", null, (_, _) => Exit());
-            _tray = new Forms.NotifyIcon { Icon = LoadIcon(), Text = "PadLounge", ContextMenuStrip = menu, Visible = true };
+            _tray = new Forms.NotifyIcon { Icon = LoadIcon(), Text = "Futon", ContextMenuStrip = menu, Visible = true };
             _tray.MouseClick += (_, e) => { if (e.Button == Forms.MouseButtons.Left) ShowHome(); };
         }
 
         static System.Drawing.Icon LoadIcon()
         {
-            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("padlounge.ico");
+            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("futon.ico");
             return stream == null ? SystemIcons.Application : new System.Drawing.Icon(stream, Forms.SystemInformation.SmallIconSize);
         }
 
@@ -173,7 +173,7 @@ namespace PadLounge
             {
                 _mode = mode;
                 _driver.ReleaseAll();
-                // Hand PadLounge's memory back to Windows while a game runs. It pages back in when needed.
+                // Hand Futon's memory back to Windows while a game runs. It pages back in when needed.
                 if (mode == PadMode.Game) Native.SetProcessWorkingSetSize(Native.GetCurrentProcess(), new IntPtr(-1), new IntPtr(-1));
             }
             Input.LowPower = mode == PadMode.Game && !_keyboardOpen;
@@ -297,7 +297,7 @@ namespace PadLounge
         public void OpenKeyboard(Native.RECT? field)
         {
             if (WindowManager.Front != Home.Handle) { _keyboard.Open(field); return; }
-            // On PadLounge's own screens the only thing to type is a search, and that page has a keyboard of its own.
+            // On Futon's own screens the only thing to type is a search, and that page has a keyboard of its own.
             if (Home.Page is not SearchScreen) { Home.GoToFirstPage(); Home.Open(new SearchScreen(this)); }
         }
 
@@ -448,8 +448,8 @@ namespace PadLounge
         }
 
         /// <summary>
-        /// Games started through a store often open behind PadLounge, because Windows only lets the program in front hand over focus.
-        /// This brings each new window of the game forward once, and stops as soon as you come back to PadLounge yourself.
+        /// Games started through a store often open behind Futon, because Windows only lets the program in front hand over focus.
+        /// This brings each new window of the game forward once, and stops as soon as you come back to Futon yourself.
         /// </summary>
         void WatchLaunch()
         {
@@ -525,7 +525,7 @@ namespace PadLounge
                 using (p)
                 {
                     var path = WindowManager.ProcessPath((uint)p.Id);
-                    if (path.Length > 0 && matches(path) && (!TestGuard.Active || path.EndsWith("\\PadLounge.Tests.exe", StringComparison.OrdinalIgnoreCase))) End(p);
+                    if (path.Length > 0 && matches(path) && (!TestGuard.Active || path.EndsWith("\\Futon.Tests.exe", StringComparison.OrdinalIgnoreCase))) End(p);
                 }
         });
 

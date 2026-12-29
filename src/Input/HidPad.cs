@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using PadLounge.Core;
+using Futon.Core;
 using Microsoft.Win32.SafeHandles;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     /// <summary>The orders in which gamepads commonly number their buttons.</summary>
     internal enum PadLayout { Classic, Mobile, MobileSwapped, Twin, Adapter, Numbered }

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
-namespace PadLounge.Input
+namespace Futon.Input
 {
     internal enum SonyKind { None, DualShock4, DualSense }
 

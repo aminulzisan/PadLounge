@@ -5,10 +5,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
-using PadLounge.Input;
-using PadLounge.Library;
+using Futon.Input;
+using Futon.Library;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>The first page: a row of recent games or apps, the selected one's artwork, and what you can do with it.</summary>
     internal sealed class HomeScreen : Screen
@@ -30,7 +30,7 @@ namespace PadLounge.UI
         ItemKind _kind;
         Zone _zone = Zone.Tiles;
 
-        public HomeScreen(LoungeApp app) : base(app)
+        public HomeScreen(FutonApp app) : base(app)
         {
             _tabs = new TabLine(new[] { "Games", "Apps" }, i => SetKind((ItemKind)i));
             Children.Add(_tabs);

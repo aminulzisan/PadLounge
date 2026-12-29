@@ -4,10 +4,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
-using PadLounge.Core;
-using PadLounge.Input;
+using Futon.Core;
+using Futon.Input;
 
-namespace PadLounge.UI
+namespace Futon.UI
 {
     /// <summary>Goes through the buttons of a gamepad one by one and remembers which is which.</summary>
     internal sealed class PadSetupScreen : Screen
@@ -20,7 +20,7 @@ namespace PadLounge.UI
         readonly Border _card;
         long _doneAt, _problemUntil;
 
-        public PadSetupScreen(LoungeApp app, HidPad pad) : base(app)
+        public PadSetupScreen(FutonApp app, HidPad pad) : base(app)
         {
             _pad = pad;
             foreach (var t in new[] { _ask, _detail, _count }) t.HorizontalAlignment = HorizontalAlignment.Center;
